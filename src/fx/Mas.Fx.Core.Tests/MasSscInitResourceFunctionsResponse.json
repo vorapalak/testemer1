@@ -1,0 +1,31 @@
+﻿{
+  "functions": [
+    {
+      "functionId": 710,
+      "functionName": "1600 CH-A SWITCH TEST (MAS)",
+      "default": true,
+      "readOnly": false,
+      "canContinueIfFailed": true,
+      "functionSteps": [
+        {
+          "functionId": 711,
+          "resourceParameters": [],
+          "workUnitParameters": [
+            {
+              "workUnitId": 1,
+              "parameters": [
+                {
+                  "id": 1368,
+                  "name": "1600 CHANNEL A PROTOCOL (HART=1, 485=2)",
+                  "value": 1,
+                  "readOnly": false,
+                  "parameterGroupName": null
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

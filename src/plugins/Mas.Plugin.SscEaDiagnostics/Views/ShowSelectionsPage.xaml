@@ -1,0 +1,23 @@
+<Page
+    x:Class="Mas.Plugin.SscEaDiagnostics.Views.ShowSelectionsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Mas.Plugin.SscEaDiagnostics.ViewModels"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid Padding="16">
+        <StackPanel Spacing="12">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Logged-in operator:" FontWeight="SemiBold" Width="150"/>
+                <TextBlock Text="{Binding Model.LoggedInOperator}" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Selected Process:" FontWeight="SemiBold" Width="150"/>
+                <TextBlock Text="{Binding Model.SelectedProcess}" />
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Page>

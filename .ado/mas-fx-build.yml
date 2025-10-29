@@ -1,0 +1,176 @@
+name: 1.0$(Rev:.r)
+
+trigger: none
+
+pool: 
+  name: "Emerson MSOL Azure Windows VM's"
+  
+
+stages:
+  - stage: Dev_Build
+    displayName: "Development Build"
+
+    variables:
+      - group: "Mas-Dev-Shell-Build"
+      - name: appOutputPath
+        value: "$(Build.ArtifactStagingDirectory)/apps/"
+
+    jobs:
+      - job: Dev
+        displayName: Build Shell Application
+
+        pool: 
+          name: "Emerson MSOL Azure Windows VM's"
+
+        steps:
+          - task: DownloadSecureFile@1
+            displayName: "Download DigiCert Signing Certificate"
+            name: emerson_cert_location
+            inputs:
+              secureFile: "Digicert_Signing_Cert.p12"
+
+
+          - task: UseDotNet@2
+            displayName: 'Install .NET Core SDK'
+            inputs:
+              version: 8.x
+              performMultiLevelLookup: true
+              includePreviewVersions: false
+
+          - task: NuGetToolInstaller@1
+            displayName: "Install NuGet"
+
+          - task: PowerShell@2
+            displayName: "Create Temp Directory for Certificate"
+            inputs:
+              targetType: "inline"
+              script: |
+                mkdir -p $(tempCertLocation)
+                smctl certificate download --keypair-alias=$(smKeyPairAlias) --chain --out $(tempCertLocation) --name=$(tempCertName)
+            env:
+              SM_HOST: $(smHost)
+              SM_API_KEY: $(smApiKey)
+              SM_CLIENT_CERT_PASSWORD: $(smClientCertPassword)
+              SM_CLIENT_CERT_FILE: $(emerson_cert_location.secureFilePath)
+              SM_TLS_SKIP_VERIFY: false
+
+          - powershell: |
+              # get certificate details
+              $certPath = "$(tempCertLocation)$(tempCertName)"
+              $certContent = Get-Content -Path $certPath -Raw
+              $certBytes = [System.Text.Encoding]::ASCII.GetBytes($certContent)
+              $cert = New-Object System.Security.Cryptography.X509Certificates.X509Certificate2
+              $cert.Import($certBytes)
+              # Update appxmanifest. This must be done before the build.
+              [xml]$manifest= get-content "$(wapProjectPath)Package.appxmanifest"
+              $manifest.Package.Identity.Version = "$(Build.BuildNumber).0"
+              $manifest.Package.Identity.Publisher = "$($cert.Subject)"
+              $manifest.Package.Properties.PublisherDisplayName = "$(packagePublisherName)"    
+              $manifest.save("$(wapProjectPath)Package.appxmanifest")
+            displayName: "Update Manifest file"
+
+          - task: NuGetCommand@2
+            inputs:
+              command: 'restore'
+              restoreSolution: '$(solution)'
+              feedsToUse: 'select'
+              vstsFeed: 'b2c941c8-ecab-4e57-a0ec-974e66ca87de/ad4e3231-7f3a-4941-a20f-4205c6831e25'
+
+          - task: PowerShell@2
+            displayName: 'Update LocalSettings.json'
+            inputs:
+              targetType: 'inline'
+              script: |
+                $localSettingsPath = "$(Build.SourcesDirectory)/src/fx/Mas.Fx.Shell/LocalSettings.json"
+                if (Test-Path $localSettingsPath) {
+                  Write-Host "Updating LocalSettings.json at: $localSettingsPath"
+                  $content = Get-Content $localSettingsPath -Raw | ConvertFrom-Json
+                  foreach ($item in $content) {
+                    if ($item.Key -eq "PluginLocationOverride") {
+                      $item.Value = ""
+                      Write-Host "Updated PluginLocationOverride to empty string"
+                      continue
+                    }
+                    if ($item.Key -eq "BypassSscApiCalls") {
+                      $item.Value = "false"
+                      Write-Host "Updated BypassSscApiCalls to false"
+                      continue
+                    }
+                    if ($item.Key -eq "BypassAzureApiCalls") {
+                      $item.Value = "false"
+                      Write-Host "Updated BypassAzureApiCalls to false"
+                      continue
+                    }
+                    if ($item.Key -eq "IgnoreMasAzureApiSslErrors") {
+                      $item.Value = "false"
+                      Write-Host "Updated IgnoreMasAzureApiSslErrors to false"
+                      continue
+                    }
+                  }
+                  $content | ConvertTo-Json -Depth 10 | Set-Content $localSettingsPath
+                  Write-Host "LocalSettings.json updated successfully"
+                } else {
+                  Write-Warning "LocalSettings.json not found at: $localSettingsPath"
+                }
+
+                Get-Content -Path $localSettingsPath | ConvertFrom-Json | Format-List
+
+          - task: VSBuild@1
+            inputs:
+              solution: "$(wapProject)"
+              platform: "$(buildPlatform)"
+              configuration: "$(buildConfiguration)"
+              msbuildArgs: "/p:PublishReadyToRun=false"
+
+          - task: VSBuild@1
+            displayName: "Build MSIX Package"
+            inputs:
+              solution: "$(wapProject)"
+              platform: "$(buildPlatform)"
+              configuration: "$(buildConfiguration)"
+              msbuildArgs: >
+                /t:Publish
+                /p:UapAppxPackageBuildMode=SideLoadOnly
+                /p:AppxBundle=Always
+                /p:AppxBundlePlatforms=$(buildPlatform)
+                /p:PublishReadyToRun=false
+
+          - task: CopyFiles@2
+            displayName: "Copy MSIX Bundle to Staging Directory"
+            inputs:
+              contents: |
+                **/*.msixbundle
+              targetFolder: "$(appOutputPath)"
+              flattenFolders: true
+
+          - task: PowerShell@2
+            displayName: "Sign MSIX Bundle using Powershell"
+            inputs:
+              targetType: "inline"
+              script: |
+                $sdkPath = "C:\Program Files (x86)\Windows Kits\10\bin"
+                $signtool = Get-ChildItem -Path $sdkPath -Recurse -Filter signtool.exe |
+                    Where-Object { $_.FullName -like "*$(buildPlatform)*" } |
+                    Sort-Object FullName -Descending |
+                    Select-Object -First 1
+                $signtoolDir = $signtool.Directory.FullName
+                $env:PATH += ";$signtoolDir"
+                echo $env:PATH
+                smctl sign --keypair-alias $(smKeyPairAlias)  --input $(appOutputPath) --verbose
+            env:
+              SM_HOST: $(smHost)
+              SM_API_KEY: $(smApiKey)
+              SM_CLIENT_CERT_PASSWORD: $(smClientCertPassword)
+              SM_CLIENT_CERT_FILE: $(emerson_cert_location.secureFilePath)
+              SM_TLS_SKIP_VERIFY: false
+
+          - task: AzureCLI@2
+            displayName: "Upload MSIX Bundle to Azure Storage"
+            inputs:
+              azureSubscription: "MSOL-MAS-FX-N-SECRET"
+              scriptType: "ps"
+              scriptLocation: "inlineScript"
+              inlineScript: |
+                az account set --subscription '$(subscription)'
+                $msixBundleFile = Get-ChildItem -Path "$(appOutputPath)" -Filter "*.msixbundle" | Select-Object -First 1 | Select-Object -ExpandProperty FullName
+                az storage blob upload --account-name '$(storageAccountName)' --container-name '$(containerName)' --name 'mas.fx.shell/v$(Build.BuildNumber)/Mas.Fx.Shell.Package_$(Build.BuildNumber)_$(buildPlatform).msixbundle' --file $msixBundleFile --auth-mode login

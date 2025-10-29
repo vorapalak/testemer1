@@ -1,0 +1,30 @@
+﻿[
+  {
+    "Key": "BypassSelfUpdateCheck",
+    "Value": "true"
+  },
+  {
+    "Key": "PluginLocationOverride",
+    "Value": "..\\..\\..\\..\\..\\..\\..\\plugins\\Mas.Plugin.SscEaDiagnostics\\bin\\Debug\\net8.0-windows10.0.19041.0"
+  },
+  {
+    "Key": "BackgroundImagesPath",
+    "Value": "ms-appx:///Images/BackgroundImages/"
+  },
+  {
+    "Key": "ImagesBasePath",
+    "Value": "ms-appx:///Images/"
+  },
+  {
+    "Key": "BypassSscApiCalls",
+    "Value": "true"
+  },
+  {
+    "Key": "BypassAzureApiCalls",
+    "Value": "true"
+  },
+  {
+    "Key": "IgnoreMasAzureApiSslErrors",
+    "Value": "false"
+  }
+]

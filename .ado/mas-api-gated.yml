@@ -1,0 +1,101 @@
+
+trigger: none
+
+
+schedules:
+  - cron: "30 6 * * *" 
+    displayName: Daily 12 PM IST Build
+    branches:
+      include:
+        - main
+    always: true
+
+pool:
+  vmImage: 'windows-latest'
+
+
+
+variables:
+  solution: '**/src/Mas.Api.sln'
+  buildPlatform: 'Any CPU'
+  buildConfiguration: 'Release'
+  coverageThreshold: 80
+  coverageOutput: '$(Build.SourcesDirectory)/TestResults/Coverage'
+  reportOutput: '$(Build.SourcesDirectory)/TestResults/CoverageReport'
+
+
+steps:
+- task: UseDotNet@2
+  displayName: 'Install .NET Core SDK'
+  inputs:
+    version: 8.x
+    performMultiLevelLookup: true
+    includePreviewVersions: false
+
+- task: DotNetCoreCLI@2
+  inputs:
+    command: 'restore'
+    projects: '$(solution)'
+    feedsToUse: 'select'
+    vstsFeed: 'b2c941c8-ecab-4e57-a0ec-974e66ca87de/ad4e3231-7f3a-4941-a20f-4205c6831e25'
+
+- task: SonarQubePrepare@7
+  displayName: Sonar Prepare
+  inputs:
+    SonarQube: 'MSOL-MAS-FX-API-MS'
+    scannerMode: 'dotnet'
+    projectKey: 'EMRSN-MSOL-MAS-API_main'
+    projectName: 'EMRSN-MSOL-MAS-API_main_#ACAI'
+    projectVersion: '$(Build.BuildNumber)'
+    extraProperties:
+        sonar.exclusions=**/obj/**,**/*.dll,**/api/**/*Tests.csproj,**Test*.cs,**Tests*.cs,**/Tests/**,**/*Test*/**
+
+- task: DotNetCoreCLI@2
+  inputs:
+    command: 'build'
+    projects: '$(solution)'
+
+- task: DotNetCoreCLI@2
+  inputs:
+    command: 'test'
+    projects: '**/api/**/*Tests.csproj'
+    arguments: '--configuration $(buildConfiguration) --collect "Code Coverage"'
+
+- task: PublishTestResults@2
+  inputs:
+    testRunner: VSTest
+    testResultsFiles: '**/*.trx'
+
+# - task: PublishTestResults@2
+#   inputs:
+#     testRunner: VSTest
+#     testResultsFiles: '**/coverage.cobertura.xml'
+
+- task: SonarQubeAnalyze@7
+  displayName: Sonar Analyze Code
+
+- task: SonarQubePublish@7
+  displayName: Publish Sonar Results
+  inputs:
+    pollingTimeoutSec: '300'
+
+
+# - script: |
+#    dotnet tool install -g dotnet-reportgenerator-globaltool
+#    reportgenerator -reports:$(coverageOutput)/**/*.xml -targetdir:$(reportOutput) -reporttypes:TextSummary
+#   displayName: 'Generate Coverage Report'
+
+# - task: PowerShell@2
+#   inputs:
+#     targetType: 'inline'
+#     script: |
+#       Write-Host "Checking coverage threshold..."
+#       $summaryFile = "$(reportOutput)/Summary.txt"
+#       $content = Get-Content $summaryFile -Raw
+#       $coverage = [regex]::Match($content, 'Line coverage:\s+(\d+\.?\d*)').Groups[1].Value
+#       Write-Host "Coverage is $coverage%"
+#       if ([double]$coverage -lt $(coverageThreshold)) {
+#         Write-Host "##vso[task.logissue type=error]Code coverage $coverage% is below the threshold of $(coverageThreshold)%"
+#         exit 1
+#       }
+#   displayName: 'Fail if Coverage Below Threshold'

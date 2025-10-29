@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<PackageId>Mas.Common.Configuration</PackageId>
+		<Version>1.0.0</Version>
+		<Authors>Hitesh Dutt</Authors>
+		<Company>Emerson</Company>
+		<Description>This Package contains common configurations for various services</Description>
+		<PackageTags>Mas.Common.Configuration;Configuration;Config;cnf;</PackageTags>
+		<GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+		<PackageOutputPath>../../../pack</PackageOutputPath>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Mas.Common.Guard\Mas.Common.Guard.csproj" />
+		<PackageReference Include="Microsoft.Extensions.Hosting" Version="9.0.5" />
+		<PackageReference Include="System.Text.Json" Version="9.0.5" />
+	</ItemGroup>
+
+</Project>

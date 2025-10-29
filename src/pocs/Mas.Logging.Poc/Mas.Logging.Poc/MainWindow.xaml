@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Window
+    x:Class="Mas.Logging.Poc.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:Mas.Logging.Poc"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="Mas.Logging.Poc"
+    mc:Ignorable="d">
+
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <Grid>
+        <NavigationView
+            x:Name="NavView"
+            IsSettingsVisible="False"
+            PaneDisplayMode="Left"
+            SelectionChanged="NavigationView_SelectionChanged">
+            <NavigationView.MenuItems>
+                <NavigationViewItem
+                    Content="Logging Demo"
+                    Icon="Document"
+                    Tag="LoggingPage" />
+                <NavigationViewItem
+                    Content="NIC Daq Demo"
+                    Icon="Manage"
+                    Tag="NicDaqPage" />
+                <NavigationViewItem
+                    Content="Maria Database Demo"
+                    Icon="CellPhone"
+                    Tag="MariaDbPage" />
+                <NavigationViewItem
+                    Content="Oracle Database Demo"
+                    Icon="Library"
+                    Tag="OracleDbPage" />
+                <NavigationViewItem
+                    Content="Live Charts Demo"
+                    Icon="Map"
+                    Tag="ChartsPage" />
+            </NavigationView.MenuItems>
+
+            <Frame x:Name="ContentFrame" />
+        </NavigationView>
+    </Grid>
+</Window>

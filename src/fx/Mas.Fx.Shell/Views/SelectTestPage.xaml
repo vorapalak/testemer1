@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Mas.Fx.Shell.Views.SelectTestPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Mas.Fx.Shell.Views"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="using:Mas.Fx.Shell.ViewModels"
+    xmlns:converters="using:Mas.Fx.Shell.Converters"
+    xmlns:interactivity="using:Microsoft.Xaml.Interactivity"
+    xmlns:behaviors="using:Mas.Fx.Shell.Behaviors"
+    mc:Ignorable="d">
+    <Page.Resources>
+        <converters:BooleanToHiddenVisibilityConverter x:Key="BooleanToHiddenVisibilityConverter" />
+        <converters:ObjectToSelectedBrush x:Key="BooleanToBrush" TrueBrush="{StaticResource CardSelectedColor}"
+                               FalseBrush="{StaticResource WhiteColor}"/>
+        <converters:BooleanToInverseConverter x:Key="BooleanToInverseConverter" />
+
+    </Page.Resources>
+    <Grid x:Name="MainGrid" Background="{ThemeResource MainFrameBgColor}">
+
+        <Grid Margin="40,0,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Grid Margin="0,9,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="Select Function(s)" Style="{StaticResource TitleTextStyle}" Grid.Row="0"/>
+                <TextBlock x:Name="InfoTextBlock" Grid.Row="1" 
+                           HorizontalAlignment="Left"
+                           TextWrapping="Wrap"
+                           Text="Mandatory function(s) have been selected automatically. Please choose any additional steps you wish to execute."
+                           Style="{StaticResource BodyLargeTextStyle}"
+                           Margin="0,16,0,16"/>
+                <ToggleSwitch Grid.Row="2" 
+                     Margin="0,12,0,24" IsOn="{Binding IsAllAvailable, Mode=TwoWay}"
+                              >
+                    <ToggleSwitch.OnContent>
+                        <TextBlock Text="Show ALL available functions"
+                         Style="{StaticResource BodyLargeTextStyle}"/>
+                    </ToggleSwitch.OnContent>
+
+                    <!-- Custom OFF content -->
+                    <ToggleSwitch.OffContent>
+                        <TextBlock Text="Show ALL available functions"
+                           Style="{StaticResource BodyLargeTextStyle}"/>
+                    </ToggleSwitch.OffContent>
+
+                    <interactivity:Interaction.Behaviors>
+                        <interactivity:EventTriggerBehavior EventName="Toggled">
+                            <interactivity:InvokeCommandAction Command="{Binding ToggleAvailableFunctionCommand}" />
+                        </interactivity:EventTriggerBehavior>
+                    </interactivity:Interaction.Behaviors>
+
+
+                    <ToggleSwitch.Resources>
+                        <!-- Track when ON -->
+                        <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="#004B8D" />
+                        <!-- Thumb when ON -->
+                        <SolidColorBrush x:Key="ToggleSwitchThumbOn" Color="White" />
+                        <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="#004B8D" />
+                        <!-- Lighter red on hover -->
+                        <!-- Thumb hover (ON + pointer over) -->
+                        <SolidColorBrush x:Key="ToggleSwitchThumbOnPointerOver" Color="#FFFFFFFF" />
+                        <!-- Optional: Track when OFF -->
+                        <SolidColorBrush x:Key="ToggleSwitchFillOff" Color="White" />
+                        <SolidColorBrush x:Key="ToggleSwitchThumbOff" Color="Gray" />
+                    </ToggleSwitch.Resources>
+
+                </ToggleSwitch>
+
+            </Grid>
+            <Grid Grid.Row="1"  HorizontalAlignment="Left">
+                <ScrollViewer  VerticalScrollMode="Enabled" >
+                    <ItemsControl ItemsSource="{Binding Model.FunctionTests}" Margin="0,0,25,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid x:Name="btnToggle">
+                                    <Button BorderBrush="{StaticResource FlyoutBorderStroke}" 
+                                        IsEnabled="{Binding ReadOnly ,Converter={StaticResource BooleanToInverseConverter}}" 
+                                          Padding="20,8,20,8"
+                                          Click="ToggleFunctionSelection_Click"
+                                          Background="{Binding IsSelected, Converter={StaticResource BooleanToBrush}}"
+                                          Visibility="{Binding ShowAll,Converter={StaticResource BooleanToHiddenVisibilityConverter}}"
+                                          BorderThickness="1" Width="648" Height="56" Margin="0,0,0,12">
+                                        <Button.Style>
+                                            <Style TargetType="Button">
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="Button">
+                                                            <Grid >
+                                                                <Border x:Name="OuterBorder" 
+                                                          Background="{TemplateBinding Background}"
+                                                          BorderBrush="{TemplateBinding BorderBrush}"
+                                                          BorderThickness="{TemplateBinding BorderThickness}"
+                                                          CornerRadius="7">
+                                                                    <Grid Margin="20,0,20,0">
+                                                                        <StackPanel Orientation="Horizontal" Spacing="20" >
+                                                                            <TextBlock
+                                                                        x:Name="TextBlockText"
+                                                                       Text="{Binding FunctionName}"
+                                                                       VerticalAlignment="Center"
+                                                                       Style="{StaticResource BodyLargeTextStyle}"
+                                                                       FontWeight="SemiBold"/>
+                                                                            <TextBlock x:Name="MarkTextBlock" Text="*" Foreground="{StaticResource BodyDisabledColor}" Visibility="Collapsed" FontSize="30" Margin="-15,3,0,0" VerticalAlignment="Center" />
+                                                                        </StackPanel>
+                                                                        <Path x:Name="SelectIcon" 
+                                                                   Visibility="{Binding IsSelected,Converter={StaticResource BooleanToHiddenVisibilityConverter}}"
+                                                                   Margin="0,8,0,0" HorizontalAlignment="Right" Style="{StaticResource IconPathStyle}" Width="32" Height="24" VerticalAlignment="Center"
+                                                                    Data="M0.819336 9.82812C0.819336 9.59896 0.861003 9.38542 0.94336 9.1875C1.03809 8.97917 1.15788 8.80208 1.30371 8.65625C1.45996 8.5 1.63704 8.38021 1.83496 8.29688C2.04329 8.20312 2.26204 8.15625 2.49121 8.15625C2.93913 8.15625 3.32975 8.32292 3.66309 8.65625L9.14746 14.1406L22.6318 0.65625C22.9652 0.322917 23.361 0.15625 23.8193 0.15625C24.0485 0.15625 24.262 0.203125 24.46 0.296875C24.6683 0.380208 24.8454 0.5 24.9912 0.65625C25.1475 0.8125 25.2673 0.994792 25.3506 1.20312C25.4443 1.40104 25.4912 1.60938 25.4912 1.82812C25.4912 2.28646 25.3245 2.68229 24.9912 3.01562L10.3193 17.6719C10.1631 17.8281 9.98079 17.9531 9.77246 18.0469C9.57454 18.1302 9.36621 18.1719 9.14746 18.1719C8.69954 18.1719 8.30892 18.0052 7.97559 17.6719L1.30371 11.0156C0.980794 10.6927 0.819336 10.2969 0.819336 9.82812Z"
+                                                                    Fill="{StaticResource ButtonPrimarybg}"/>
+                                                                    </Grid>
+                                                                </Border>
+                                                                <VisualStateManager.VisualStateGroups>
+                                                                    <VisualStateGroup x:Name="CommonStates">
+                                                                        <VisualState x:Name="Normal"/>
+                                                                        <VisualState x:Name="PointerOver">
+                                                                            <Storyboard>
+                                                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="OuterBorder" Storyboard.TargetProperty="Background">
+                                                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource CardSelectedColor}"/>
+                                                                                </ObjectAnimationUsingKeyFrames>
+                                                                            </Storyboard>
+                                                                        </VisualState>
+                                                                        <VisualState x:Name="Pressed"/>
+                                                                        <VisualState x:Name="Disabled">
+                                                                            <Storyboard>
+                                                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="TextBlockText" Storyboard.TargetProperty="Foreground">
+                                                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource BodyDisabledColor}"/>
+                                                                                </ObjectAnimationUsingKeyFrames>
+                                                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="OuterBorder" Storyboard.TargetProperty="Background">
+                                                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource SelecteStateDisabledColor}"/>
+                                                                                </ObjectAnimationUsingKeyFrames>
+                                                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="SelectIcon" Storyboard.TargetProperty="Fill">
+                                                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{StaticResource BodyDisabledColor}"/>
+                                                                                </ObjectAnimationUsingKeyFrames>
+                                                                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="MarkTextBlock" Storyboard.TargetProperty="Visibility">
+                                                                                    <DiscreteObjectKeyFrame KeyTime="0" Value="Visible"/>
+                                                                                </ObjectAnimationUsingKeyFrames>
+                                                                            </Storyboard>
+                                                                        </VisualState>
+                                                                    </VisualStateGroup>
+                                                                </VisualStateManager.VisualStateGroups>
+                                                            </Grid>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </Button.Style>
+                                    </Button>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+            </Grid>
+        </Grid>
+        <Border Height="900" Background="Transparent" Visibility="{Binding IsLoading,Converter={StaticResource BooleanToHiddenVisibilityConverter}}">
+            <ProgressRing IsActive="True" Width="60" Height="60" />
+        </Border>
+        <Border  VerticalAlignment="Bottom" Height="40" Background="{StaticResource StatusCriticalColor}" Visibility="{Binding ShowError,Converter={StaticResource BooleanToHiddenVisibilityConverter}}">
+            <StackPanel Orientation="Horizontal" Margin="8,0,0,0">
+                <Grid Width="24" Height="24" HorizontalAlignment="Left" >
+                    <Path HorizontalAlignment="Center" VerticalAlignment="Center" Width="16" Height="16"
+                 Data="M1.81885 15.7422C1.61572 15.7422 1.42301 15.7031 1.24072 15.625C1.06364 15.5469 0.904785 15.4427 0.76416 15.3125C0.628743 15.1771 0.519368 15.0208 0.436035 14.8438C0.35791 14.6615 0.318848 14.4688 0.318848 14.2656C0.318848 14.026 0.370931 13.7969 0.475098 13.5781L6.35791 1.8125C6.48812 1.55208 6.67301 1.34896 6.9126 1.20312C7.15218 1.05729 7.4152 0.984375 7.70166 0.984375C7.98812 0.984375 8.25114 1.05729 8.49072 1.20312C8.73031 1.34896 8.9152 1.55208 9.04541 1.8125L14.9282 13.5781C15.0324 13.7969 15.0845 14.026 15.0845 14.2656C15.0845 14.4688 15.0428 14.6615 14.9595 14.8438C14.8813 15.0208 14.772 15.1771 14.6313 15.3125C14.4959 15.4427 14.3371 15.5469 14.1548 15.625C13.9777 15.7031 13.7876 15.7422 13.5845 15.7422H1.81885ZM8.20166 10.3672V6.36719C8.20166 6.23177 8.15218 6.11458 8.05322 6.01562C7.95426 5.91667 7.83708 5.86719 7.70166 5.86719C7.56624 5.86719 7.44906 5.91667 7.3501 6.01562C7.25114 6.11458 7.20166 6.23177 7.20166 6.36719V10.3672C7.20166 10.5078 7.24854 10.6276 7.34229 10.7266C7.44124 10.8203 7.56104 10.8672 7.70166 10.8672C7.84229 10.8672 7.95947 10.8203 8.05322 10.7266C8.15218 10.6276 8.20166 10.5078 8.20166 10.3672ZM8.45166 12.3672C8.45166 12.2682 8.43083 12.1745 8.38916 12.0859C8.3527 11.9922 8.29801 11.9115 8.2251 11.8438C8.15739 11.7708 8.07666 11.7161 7.98291 11.6797C7.89437 11.638 7.80062 11.6172 7.70166 11.6172C7.59749 11.6172 7.49854 11.638 7.40479 11.6797C7.31624 11.7214 7.23812 11.776 7.17041 11.8438C7.1027 11.9115 7.04801 11.9922 7.00635 12.0859C6.96989 12.1797 6.95166 12.276 6.95166 12.375C6.95166 12.4792 6.96989 12.5781 7.00635 12.6719C7.04801 12.7604 7.1027 12.8385 7.17041 12.9062C7.24333 12.9688 7.32406 13.0208 7.4126 13.0625C7.50114 13.099 7.59749 13.1172 7.70166 13.1172C7.90999 13.1172 8.08708 13.0443 8.23291 12.8984C8.37874 12.7526 8.45166 12.5755 8.45166 12.3672Z" 
+                   Fill="{StaticResource OnsubtleColor}"/>
+                </Grid>
+                <TextBlock Margin="8,0,0,0" Text="{Binding ErrorMessage}" VerticalAlignment="Center" LineHeight="24" FontSize="18" CharacterSpacing="0"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

@@ -1,0 +1,15 @@
+﻿[
+  {
+    "Key": "TestSetting",
+    "Value": "Hi!"
+  },
+  {
+    "Key": "TestBoolSetting",
+    "Value": "true"
+  },
+  {
+    "Key": "InvalidTestBoolSetting",
+    "Value": "xyx"
+  }
+]
+

@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="Mas.Fx.Shell.UserControls.ShellSettingsUserControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Mas.Fx.Shell.UserControls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+    <Grid x:Name="OverlayHost" Background="Transparent"  
+
+HorizontalAlignment="Stretch"
+VerticalAlignment="Stretch">
+        <ScrollViewer x:Name="scroll" Grid.Column="1" 
+                HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" HorizontalAlignment="Right">
+
+            <Border  Width="657" 
+          Background="{StaticResource Flyoutbg}"
+          BorderBrush="{StaticResource FlyoutBorderStroke}"
+          Padding="16"
+          Margin="0,1,0,0"
+          BorderThickness="1"
+          >
+
+                <Grid >
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Grid  Height="80"  Margin="20,0,20,0">
+
+                        <TextBlock x:Uid="SettingsTitleTextBlock" Text="(xxx)"
+                 Foreground="{StaticResource BlackColor}"
+                 FontSize="28px"
+                 FontWeight="SemiBold"
+                 VerticalAlignment="Center" />
+
+                        <Button  HorizontalAlignment="Right" VerticalAlignment="Center"  Command="{Binding SettingCancelCommand}" Background="Transparent" BorderThickness="0" VerticalContentAlignment="Center">
+                            <Path  Fill="{StaticResource BlackColor}" 
+                   Width="16"
+                   Height="16"
+                  Data="M2.39705 2.55379L2.46967 2.46967C2.73594 2.2034 3.1526 2.1792 3.44621 2.39705L3.53033 2.46967L8 6.939L12.4697 2.46967C12.7626 2.17678 13.2374 2.17678 13.5303 2.46967C13.8232 2.76256 13.8232 3.23744 13.5303 3.53033L9.061 8L13.5303 12.4697C13.7966 12.7359 13.8208 13.1526 13.6029 13.4462L13.5303 13.5303C13.2641 13.7966 12.8474 13.8208 12.5538 13.6029L12.4697 13.5303L8 9.061L3.53033 13.5303C3.23744 13.8232 2.76256 13.8232 2.46967 13.5303C2.17678 13.2374 2.17678 12.7626 2.46967 12.4697L6.939 8L2.46967 3.53033C2.2034 3.26406 2.1792 2.8474 2.39705 2.55379L2.46967 2.46967L2.39705 2.55379Z"/>
+                        </Button>
+
+                    </Grid>
+                    <Grid Padding="0,12,0,0" Grid.Row="1" x:Name="SettingsUserControl" Width="577" Background="{StaticResource Flyoutbg}">
+                        <StackPanel Spacing="16" >
+                            <TextBlock Text="General" Style="{StaticResource SettingMenuCardHeadingStyle}"/>
+                            <Border   Style="{StaticResource SettingMenuBorder}" Background="{StaticResource InsideCardBg}">
+                                <Grid>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path  Fill="Black"  
+                         x:Name="RightChevron"
+                         Height="24"
+                         Width="24"
+                         Margin="0,0,5,0"
+                         HorizontalAlignment="Left"
+                         Data="M10 3C13.866 3 17 6.13401 17 10C17 13.866 13.866 17 10 17V3ZM10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2Z"/>
+                                        <StackPanel Margin="10,0,0,0">
+                                            <TextBlock Text="Theme" Style="{StaticResource MenuHeaderStyle}"/>
+                                            <TextBlock Text="This will apply to all your  app" Style="{StaticResource MenuPrimaryTextStyle}" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <ComboBox 
+                        x:Name="Combo"
+                        SelectionChanged="ComboBox_SelectionChanged"
+                          Style="{StaticResource PrimaryComboBoxStyle}"
+                           x:Uid="ThemeComboBox" HorizontalAlignment="Right"
+                           ItemsSource="{Binding Theme}"
+                           SelectedItem="{Binding SelectedTheme, Mode=TwoWay}"
+                           PlaceholderText="(xxx)"/>
+                                </Grid>
+                            </Border>
+
+                            <Border Style="{StaticResource SettingMenuBorder}" Background="{StaticResource InsideCardBg}">
+                                <Grid>
+                                    <StackPanel Orientation="Horizontal"  >
+                                        <Path  Fill="Black"  
+                           Height="24"
+                           Width="24"
+                           Margin="0,0,5,0"
+                           HorizontalAlignment="Left"
+                           Data="M9.33996 6.37226L9.38868 6.4766L14.9488 20.9766C15.0967 21.3624 14.9099 21.7974 14.5315 21.9482C14.1847 22.0865 13.7973 21.9379 13.6212 21.6151L13.5786 21.5228L12.1456 17.7857L5.05883 17.7859L4.96479 17.7798L3.41801 21.5398C3.2609 21.9217 2.82983 22.1015 2.4552 21.9413C2.11178 21.7945 1.93499 21.4129 2.02892 21.0561L2.06133 20.9596L8.02527 6.45964C8.26582 5.87479 9.04813 5.84994 9.33996 6.37226ZM18.7452 2.00293C19.1249 2.00293 19.4387 2.28508 19.4883 2.65116L19.4952 2.75293L19.4949 7.49893L21.2452 7.4997C21.6249 7.4997 21.9387 7.78185 21.9884 8.14793L21.9952 8.2497C21.9952 8.62939 21.7131 8.94319 21.347 8.99285L21.2452 8.9997L19.4949 8.99893L19.4952 16.2497C19.4952 16.6294 19.213 16.9432 18.847 16.9929L18.7452 16.9997C18.3655 16.9997 18.0517 16.7175 18.002 16.3515L17.9952 16.2497V2.75293C17.9952 2.33872 18.331 2.00293 18.7452 2.00293ZM8.81062 8.74708L5.64846 16.2857H11.7585L8.81062 8.74708ZM10.7473 2.00293H16.245C16.6247 2.00293 16.9385 2.28508 16.9882 2.65116L16.995 2.75293V5.75663C16.995 8.10121 15.0944 10.0019 12.7498 10.0019C12.3356 10.0019 11.9998 9.66609 11.9998 9.25187C11.9998 8.83766 12.3356 8.50187 12.7498 8.50187C14.2098 8.50187 15.4036 7.36214 15.49 5.92386L15.495 5.75663V3.50293H10.7473C10.333 3.50293 9.99726 3.16714 9.99726 2.75293C9.99726 2.37323 10.2794 2.05944 10.6455 2.00978L10.7473 2.00293H16.245H10.7473Z"/>
+                                        <StackPanel Margin="10,0,0,0" >
+                                            <TextBlock x:Uid="LanguageTextBlock" Style="{StaticResource MenuHeaderStyle}"/>
+                                            <TextBlock Text="Default - English" Style="{StaticResource MenuPrimaryTextStyle}"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <ComboBox 
+                        Style="{StaticResource PrimaryComboBoxStyle}"
+                           x:Uid="LanguageComboBox" HorizontalAlignment="Right"
+                           ItemsSource="{Binding Languages}"
+                           SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}"
+                           DisplayMemberPath="Name"
+                           PlaceholderText="(xxx)" />
+                                </Grid>
+                            </Border>
+                            <TextBlock Text="About"  Margin="0,8,0,0" Style="{StaticResource SettingMenuCardHeadingStyle}" />
+
+                            <Border  Style="{StaticResource SettingMenuBorder}" Background="{StaticResource InsideCardBg}" >
+                                <StackPanel>
+                                    <TextBlock x:Uid="WorkstationNameHeadingTextBlock" Style="{StaticResource MenuHeaderStyle}"/>
+                                    <TextBlock x:Uid="WorkstationNameContentTextBlock" FontSize="{StaticResource Eighteen}" Text="{Binding WorkStationName}" Style="{StaticResource MenuPrimaryTextStyle}"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border  Style="{StaticResource SettingMenuBorder}" Background="{StaticResource InsideCardBg}" >
+                                <StackPanel>
+                                    <TextBlock x:Uid="LoadedPluginHeadingTextBlock" Style="{StaticResource MenuHeaderStyle}"/>
+                                    <TextBlock x:Uid="LoadedPluginContentTextBlock" FontSize="{StaticResource Eighteen}" Text="{Binding LoadedPlugin}" Style="{StaticResource MenuPrimaryTextStyle}"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border  Style="{StaticResource SettingMenuBorder}" Background="{StaticResource InsideCardBg}" >
+                                <StackPanel>
+                                    <TextBlock x:Uid="ShellVersionHeadingTextBlock" Style="{StaticResource MenuHeaderStyle}"/>
+                                    <TextBlock x:Uid="ShellVersionContentTextBlock" FontSize="{StaticResource Eighteen}" Text="{Binding ShellVersion}" Style="{StaticResource MenuPrimaryTextStyle}"/>
+                                </StackPanel>
+                            </Border>
+
+
+                        </StackPanel>
+                    </Grid>
+                    <StackPanel Grid.Row="2"
+     Orientation="Horizontal"
+     HorizontalAlignment="Right"
+              
+               VerticalAlignment="Bottom"
+     Padding="20,20">
+                        <Button Content="Cancel"
+     Margin="0,0,16,0"
+     Style="{StaticResource SecondaryButtonStyle}"                     
+                            Command="{Binding SettingCancelCommand}"/>
+
+                        <Button Content="Apply"
+     Style="{StaticResource PrimaryButtonStyle}"
+                                Click="SettingsSaveButton_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

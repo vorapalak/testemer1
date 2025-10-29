@@ -1,0 +1,41 @@
+name: 1.0$(Rev:.r)
+
+trigger: none
+
+variables:
+  - group: "mas-api-dev-app-variables"
+
+stages:
+  - stage: Build_and_Push
+    displayName: "Build Application and Push Docker Image"
+    jobs:
+      - job: BuildPush
+        displayName: Build Application & Push Docker Image
+        pool: "$(buildPool)"
+        steps:
+          - task: UseDotNet@2
+            displayName: "Install .NET Core SDK"
+            inputs:
+              version: 8.x
+              performMultiLevelLookup: true
+              includePreviewVersions: false
+
+          - task: DotNetCoreCLI@2
+            displayName: Restore to Location
+            inputs:
+              command: "restore"
+              projects: "$(solution)"
+              feedsToUse: "select"
+              vstsFeed: "b2c941c8-ecab-4e57-a0ec-974e66ca87de/ad4e3231-7f3a-4941-a20f-4205c6831e25"
+              restoreDirectory: "$(RESTORE_BASE_PATH)"
+
+          - task: Docker@2
+            displayName: Docker Build and Push
+            inputs:
+              containerRegistry: "$(acr_serviceConnection)"
+              repository: "$(acr_repository)"
+              command: "buildAndPush"
+              Dockerfile: "**/src/Api.Dockerfile"
+              tags: |
+                $(Build.BuildNumber)
+                latest

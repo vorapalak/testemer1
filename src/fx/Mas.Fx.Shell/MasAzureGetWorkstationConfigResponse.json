@@ -1,0 +1,13 @@
+﻿{
+  "WorkstationName": "JOESLAPTOP",
+  "ShellVersion": "1.0.2",
+  "PluginName": "Mas.Plugin.SscEaDiagnostics",
+  "PluginVersion": "1.0.0",
+  "SscLocationId": 1,
+  "SscResourceGroupId": 52,
+  "AppInsightsConnectionString": "InstrumentationKey=8a91d2dd-45ef-4399-9548-2e505425bfc6;IngestionEndpoint=https://eastus-8.in.applicationinsights.azure.com/;LiveEndpoint=https://eastus.livediagnostics.monitor.azure.com/;ApplicationId=e71c3089-2e88-4172-80df-a12b8f86ba33",
+  "WorkStationApiVersion": 1,
+  "WorkUnitItemsApiVersion": 2,
+  "ResourceFunctionsApiVersion": 1,
+  "WorkUnitResultsApiVersion": 1
+}

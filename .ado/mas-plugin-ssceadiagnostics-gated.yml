@@ -1,0 +1,95 @@
+
+trigger: none
+
+schedules:
+  - cron: "30 6 * * *"  # 6:30 AM UTC = 12:00 PM IST
+    displayName: Daily 12 PM IST Build
+    branches:
+      include:
+        - main
+    always: true
+
+
+pr:
+  branches:
+    include:
+      - main
+
+
+pool:
+  vmImage: 'windows-latest'
+
+variables:
+  solution: '**/src/Mas.Plugin.SscEaDiagnostics.sln'
+  buildPlatform: 'Any CPU'
+  buildConfiguration: 'Release'
+
+steps:
+- task: NuGetToolInstaller@1
+  displayName: 'Install NuGet'
+
+- task: NuGetCommand@2
+  displayName: 'Restore NuGet packages'
+  inputs:
+    command: 'restore'
+    restoreSolution: '$(solution)'
+    feedsToUse: 'select'
+    vstsFeed: 'b2c941c8-ecab-4e57-a0ec-974e66ca87de/ad4e3231-7f3a-4941-a20f-4205c6831e25'
+
+- task: SonarQubePrepare@7
+  displayName: Sonar Prepare
+  inputs:
+    SonarQube: 'MSOL-MAS-FX-PLUGINS-MS'
+    scannerMode: 'dotnet'
+    projectKey: 'EMRSN-MSOL-MAS-PLUGINS_main_mas_Main'
+    projectName: 'EMRSN-MSOL-MAS-PLUGINS_main_mas_Main'
+    projectVersion: '''$(Build.BuildNumber)'''
+
+- task: VSBuild@1
+  displayName: Build $(solution)
+  inputs:
+    solution: '$(solution)'
+    msbuildArgs: '/p:PublishReadyToRun=false'
+    platform: '$(buildPlatform)'
+    configuration: '$(buildConfiguration)'
+    msbuildArchitecture: 'x64'
+    clean: false
+    restoreNugetPackages: false
+
+- task: VSTest@2
+  inputs:
+    testSelector: 'testAssemblies'
+    testAssemblyVer2: |
+      **\plugins\**\*Tests.dll
+      !**\obj\**
+    searchFolder: '$(System.DefaultWorkingDirectory)'
+    runOnlyImpactedTests: true
+    codeCoverageEnabled: true
+    platform: '$(BuildPlatform)'
+    configuration: '$(BuildConfiguration)'
+
+- task: PublishTestResults@2
+  displayName: 'Publish Test Results'
+  inputs:
+    testResultsFormat: 'VSTest'
+    testResultsFiles: '**/*.trx'
+    searchFolder: '$(Agent.TempDirectory)'
+    mergeTestResults: true
+    publishRunAttachments: true
+  condition: succeededOrFailed()
+
+- task: PublishCodeCoverageResults@2
+  displayName: 'Publish Code Coverage Results'
+  inputs:
+    codeCoverageTool: 'JaCoCo'
+    summaryFileLocation: '$(Agent.TempDirectory)/**/*.coverage'
+    reportDirectory: '$(Agent.TempDirectory)/CodeCoverage'
+  condition: succeededOrFailed()
+
+- task: SonarQubeAnalyze@7
+  displayName: Sonar Analyze Code
+
+- task: SonarQubePublish@7
+  displayName: Publish Sonar Results
+  inputs:
+    pollingTimeoutSec: '300'

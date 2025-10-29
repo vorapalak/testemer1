@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Application
+    x:Class="Mas.Fx.Shell.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Mas.Fx.Shell">
+    <Application.Resources>
+
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+                <ResourceDictionary Source="/StyleResources/BrushResources.xaml"/>
+                <ResourceDictionary Source="/StyleResources/ButtonResources.xaml"/>
+                <ResourceDictionary Source="/StyleResources/TextBlockResources.xaml"/>
+                <ResourceDictionary Source="/StyleResources/BorderResources.xaml"/>
+                <ResourceDictionary Source="/StyleResources/ListBoxResources.xaml"/>
+                <ResourceDictionary Source="/StyleResources/GeometryResources.xaml"/>
+                <ResourceDictionary Source="/StyleResources/FontResources.xaml"/>
+                <ResourceDictionary Source="/StyleResources/ComboBoxResources.xaml"/>
+                <ResourceDictionary Source="/StyleResources/DataGridResources.xaml"/>
+                <!-- Other merged dictionaries here -->
+            </ResourceDictionary.MergedDictionaries>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <!-- Light theme colors go here -->
+                    <SolidColorBrush x:Key="PrimaryBgColor" Color="#FFE7EDF2" />
+                    <SolidColorBrush x:Key="MainFrameBgColor" Color="#FFFFFF" Opacity="0.5"/>
+                    <SolidColorBrush x:Key="FooterBrush" Color="#000000" Opacity="0.08"/>
+                    <SolidColorBrush x:Key="ButtonSecondaryBrush" Color="#000000" Opacity="0.05"/>
+                    <SolidColorBrush x:Key="BodySecondaryBrush" Color="#000000" Opacity="0.61" />
+                    <SolidColorBrush x:Key="LineItemColor" Color="Black"/>
+                    <SolidColorBrush x:Key="PathIconColor" Color="Black"/>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="PrimaryBgColor" Color="Black"/>
+                    <SolidColorBrush x:Key="BlackColor" Color="Black"/>
+                    <SolidColorBrush x:Key="MainFrameBgColor" Color="Black"/>
+                    <SolidColorBrush x:Key="LineItemColor" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="PathIconColor" Color="#FFFFFF"/>
+                    
+                        <!-- Dark theme colors go here -->
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+      
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

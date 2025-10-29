@@ -1,0 +1,88 @@
+{
+  "locationId": 1,
+  "resourceGroupId": 51,
+  "resourceId": 5101,
+  "processId": 5001,
+  "employeeId": "203046",
+  "workUnits": [
+    {
+      //"workUnitId": 1,
+      "startTimestamp": "2025-08-29T15:45:00-06:00",
+      "finishTimestamp": "2025-08-29T15:45:00-06:00",
+      "resultParameters": [
+        {
+          "id": 294,
+          "value": "10.0.0"
+        }
+      ],
+
+      "workUnitItems": [
+        {
+          "serialNumber": "12267919AB",
+          "mfgOrder": "42368953",
+          "mfgItem": "1600I21CB2AAZZZDC",
+          "mfgItemEto": "",
+          "salesOrder": "10728382",
+          "salesOrderLine": "3.28"
+        }
+      ],
+
+      "plan": {
+        "functions": [
+          {
+            "functionId": 23,
+            "functionSteps": [
+              {
+                "functionId": 24,
+                "resourceParameters": [],
+                "workUnitParameters": [
+                  {
+                    "id": 1368,
+                    "value": 1
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+
+      "results": {
+        "functions": [
+          {
+            "functionId": 23,
+            "startTimestamp": "2025-08-29T15:45:00-06:00",
+            "finishTimestamp": "2025-08-29T15:45:00-06:00",
+            "resultParameters": [
+              {
+                "id": 86,
+                "value": "PASS"
+              },
+              {
+                "id": 85,
+                "value": "NONE"
+              }
+            ],
+            "functionSteps": [
+              {
+                "functionId": 24,
+                "startTimestamp": "2025-08-29T15:45:00-06:00",
+                "finishTimestamp": "2025-08-29T15:45:00-06:00",
+                "resultParameters": [
+                  {
+                    "id": 86,
+                    "value": "PASS"
+                  },
+                  {
+                    "id": 85,
+                    "value": "NONE"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

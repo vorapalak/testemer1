@@ -1,0 +1,71 @@
+
+trigger: none
+
+schedules:
+  - cron: "30 6 * * *" 
+    displayName: Daily 12 PM IST Build
+    branches:
+      include:
+        - main
+    always: true
+
+
+pool:
+  vmImage: 'windows-latest'
+
+variables:
+  solution: '**/src/Mas.Common.sln'
+  buildPlatform: 'Any CPU'
+  buildConfiguration: 'Release'
+  coverageThreshold: 80
+  coverageOutput: '$(Build.SourcesDirectory)/TestResults/Coverage'
+  reportOutput: '$(Build.SourcesDirectory)/TestResults/CoverageReport'
+
+
+steps:
+- task: UseDotNet@2
+  displayName: 'Install .NET Core SDK'
+  inputs:
+    version: 8.x
+    performMultiLevelLookup: true
+    includePreviewVersions: false
+
+- task: DotNetCoreCLI@2
+  inputs:
+    command: 'restore'
+    projects: '$(solution)'
+
+- task: SonarQubePrepare@7
+  displayName: Sonar Prepare
+  inputs:
+    SonarQube: 'MSOL-MAS-COMMON-MS'
+    scannerMode: 'dotnet'
+    projectKey: 'EMRSN-MSOL-MAS-COMMON_main'
+    projectName: 'EMRSN-MSOL-MAS-COMMON_main_#ACAI'
+    projectVersion: '$(Build.BuildNumber)'
+    extraProperties:
+        sonar.exclusions=**/obj/**,**/*.dll,**/common/Tests/**/*.Tests.csproj,**Test*.cs,**Tests*.cs,**/Tests/**,**/*Test*/**
+
+- task: DotNetCoreCLI@2
+  inputs:
+    command: 'build'
+    projects: '$(solution)'
+
+- task: DotNetCoreCLI@2
+  inputs:
+    command: 'test'
+    projects: '**/common/Tests/**/*.Tests.csproj'
+    arguments: '--configuration $(buildConfiguration) --collect "Code Coverage"'
+
+- task: PublishTestResults@2
+  inputs:
+    testRunner: VSTest
+    testResultsFiles: '**/*.trx'
+
+- task: SonarQubeAnalyze@7
+  displayName: Sonar Analyze Code
+
+- task: SonarQubePublish@7
+  displayName: Publish Sonar Results
+  inputs:
+    pollingTimeoutSec: '300'

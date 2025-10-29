@@ -1,0 +1,208 @@
+﻿{
+  "functions": [
+
+    {
+      "functionId": 710,
+      "functionName": "WORK UNIT INFORMATION 123456789",
+      "default": true,
+      "readOnly": false,
+      "canContinueIfFailed": true,
+      "functionSteps": [
+        {
+          "functionId": 1111,
+          "resourceParameters": [
+            {
+              "id": 40124,
+              "name": "%",
+              "value": "2",
+              "readOnly": false,
+              "dataType": null,
+              "parameterGroupName": null,
+              "LOV": [
+                { "value": "1" },
+                { "value": "2" },
+                { "value": "4" }
+              ]
+            },
+            {
+              "id": 40125,
+              "name": "Function",
+              "value": "abc",
+              "readOnly": false,
+              "dataType": null,
+              "parameterGroupName": null,
+              "LOV": [ { "value": "abc" } ]
+            }
+          ],
+          "workUnitParameters": [
+            {
+              "workUnitId": 1,
+              "parameters": [
+                {
+                  "id": 40129,
+                  "name": "1600 XMTR SOFTWARE 1111",
+                  "value": 2,
+                  "readOnly": false,
+                  "dataType": "string",
+                  "parameterGroupName": null,
+                  "LOV": [
+                    { "value": "1" },
+                    { "value": "2" },
+                    { "value": "3" },
+                    { "value": "4" },
+                    { "value": "5" }
+                  ]
+                },
+                {
+                  "id": 40130,
+                  "name": "1700 XMTR SOFTWARE",
+                  "value": 199,
+                  "readOnly": false,
+                  "dataType": "string",
+                  "parameterGroupName": null,
+                  "LOV": [ { "value": "199" } ]
+                },
+
+                {
+                  "id": 40131,
+                  "name": "1700 XMTR ",
+                  "value": 666,
+                  "readOnly": true,
+                  "dataType": "string",
+                  "parameterGroupName": null,
+                  "LOV": [ { "value": "666" } ]
+                }
+              ]
+
+            },
+            {
+              "workUnitId": 2,
+              "parameters": [
+                {
+                  "id": 401234,
+                  "name": "1600 XMTR SOFTWARE 111123",
+                  "value": null,
+                  "readOnly": true,
+                  "dataType": "string",
+                  "parameterGroupName": null,
+                  "LOV": [
+                    { "value": "1" },
+                    { "value": "2" },
+                    { "value": "3" }
+                  ]
+                }
+              ]
+
+            }
+          ]
+        },
+        {
+          "functionId": 2222,
+          "resourceParameters": [
+            {
+              "id": 40124,
+              "name": "%",
+              "value": "88",
+              "readOnly": false,
+              "dataType": null,
+              "parameterGroupName": null,
+              "LOV": [
+                { "value": "5" }
+              ]
+            },
+            {
+              "id": 40124,
+              "name": "Function",
+              "value": "xyz",
+              "readOnly": true,
+              "dataType": null,
+              "parameterGroupName": null,
+              "LOV": []
+            }
+          ],
+          "workUnitParameters": [
+            {
+              "workUnitId": 1,
+              "parameters": [
+                {
+                  "id": 1368,
+                  "name": "1600 CHANNEL A PROTOCOL (HART=222, 485=2222)",
+                  "value": 1,
+                  "readOnly": true,
+                  "dataType": "dtInteger",
+                  "parameterGroupName": null,
+                  "LOV": [ { "value": "1" } ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "functionId": 711,
+      "functionName": "1600 Corolios SOFTWARE",
+      "default": true,
+      "readOnly": false,
+      "canContinueIfFailed": true,
+      "functionSteps": [
+        {
+          "functionId": 999,
+          "resourceParameters": [
+            {
+              "id": 901211,
+              "name": "%",
+              "value": "78",
+              "readOnly": true,
+              "dataType": null,
+              "parameterGroupName": null,
+              "LOV": []
+            }
+          ],
+          "workUnitParameters": [
+            {
+              "workUnitId": 2,
+              "parameters": [
+                {
+                  "id": 40129,
+                  "name": "1600 Corolios SOFTWARE VERSION",
+                  "value": null,
+                  "readOnly": true,
+                  "dataType": "string",
+                  "parameterGroupName": null,
+                  "LOV": [
+                    { "value": "1" },
+                    { "value": "2" },
+                    { "value": "3" },
+                    { "value": "4" },
+                    { "value": "5" }
+                  ]
+                }
+              ]
+
+            },
+            {
+              "workUnitId": 1,
+              "parameters": [
+                {
+                  "id": 40130,
+                  "name": "1600 Corolios SOFTWARE ",
+                  "value": null,
+                  "readOnly": true,
+                  "dataType": "string",
+                  "parameterGroupName": null,
+                  "LOV": [
+                    { "value": "1" },
+                    { "value": "2" },
+                    { "value": "3" }
+                  ]
+                }
+              ]
+
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

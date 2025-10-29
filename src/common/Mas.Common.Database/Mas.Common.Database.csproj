@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<PackageId>Mas.Common.Database</PackageId>
+		<Version>1.0.0</Version>
+		<Authors>Hitesh Dutt</Authors>
+		<Company>Emerson</Company>
+		<Description>This Package contains common Database Functionality</Description>
+		<PackageTags>Mas.Common.Database;database;Database;DB;</PackageTags>
+		<GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+		<PackageOutputPath>../../../pack</PackageOutputPath>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="MongoDB.Driver" Version="3.4.0" />
+		<PackageReference Include="MySqlConnector" Version="2.4.0" />
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+		<PackageReference Include="Oracle.ManagedDataAccess.Core" Version="23.9.0" />
+		<PackageReference Include="Polly" Version="8.6.1" />
+		<PackageReference Include="System.Formats.Asn1" Version="9.0.8" />
+		<PackageReference Include="System.Text.Json" Version="9.0.5" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Mas.Common.Guard\Mas.Common.Guard.csproj" />
+		<ProjectReference Include="..\Mas.Common.Configuration\Mas.Common.Configuration.csproj" />
+		<ProjectReference Include="..\Mas.Common.Core\Mas.Common.Core.csproj" />
+	</ItemGroup>
+
+</Project>

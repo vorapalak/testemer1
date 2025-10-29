@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="Mas.Logging.Poc.Pages.Charts"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:Mas.Logging.Poc.Pages"
+    xmlns:lvc="using:LiveChartsCore.SkiaSharpView.WinUI"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewmodels="using:Mas.Logging.Poc.ViewModels"
+    mc:Ignorable="d">
+
+    <Grid Padding="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Border Grid.Row="0" Grid.Column="0">
+                <TextBlock
+                    Grid.Row="0"
+                    Margin="0,0,0,20"
+                    FontSize="24"
+                    FontWeight="Bold"
+                    Text="Live Chart 2 Demo" />
+            </Border>
+            <Border Grid.Row="0" Grid.Column="1">
+                <TextBox x:Name="IntervalInput" />
+            </Border>
+            <Border Grid.Row="0" Grid.Column="2">
+                <Button
+                    x:Name="submit"
+                    Click="NewInterval_Click"
+                    Content="Submit" />
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!--  Section 1: Create/Insert  -->
+            <Border
+                Grid.Row="0"
+                Grid.Column="0"
+                Margin="5"
+                BorderBrush="Gray"
+                BorderThickness="1"
+                CornerRadius="8">
+                <lvc:CartesianChart Series="{x:Bind ViewModel.ColumnSeries}" />
+            </Border>
+            <Border
+                Grid.Row="1"
+                Grid.Column="0"
+                Margin="5"
+                BorderBrush="Gray"
+                BorderThickness="1"
+                CornerRadius="8">
+                <lvc:CartesianChart Series="{x:Bind ViewModel.LineSeries}" ZoomMode="Both" />
+            </Border>
+            <Border
+                Grid.Row="2"
+                Grid.Column="0"
+                Margin="5"
+                BorderBrush="Gray"
+                BorderThickness="1"
+                CornerRadius="8">
+                <!--<tc:RadCartesianChart PaletteName="DefaultLight">
+                    <tc:RadCartesianChart.HorizontalAxis>
+                        <tc:CategoricalAxis />
+                    </tc:RadCartesianChart.HorizontalAxis>
+                    <tc:RadCartesianChart.VerticalAxis>
+                        <tc:LinearAxis />
+                    </tc:RadCartesianChart.VerticalAxis>
+                    <tc:RadCartesianChart.Grid>
+                        <tc:CartesianChartGrid MajorGridLinesVisibility="XY" />
+                    </tc:RadCartesianChart.Grid>
+                    <tc:LineSeries ItemsSource="{x:Bind ViewModel.Series}">
+                        <tc:LineSeries.ValueBinding>
+                            <tc:PropertyNameDataPointBinding PropertyName="Amount" />
+                        </tc:LineSeries.ValueBinding>
+                        <tc:LineSeries.CategoryBinding>
+                            <tc:PropertyNameDataPointBinding PropertyName="Month" />
+                        </tc:LineSeries.CategoryBinding>
+                    </tc:LineSeries>
+                </tc:RadCartesianChart> -->
+
+            </Border>
+        </Grid>
+    </Grid>
+</Page>

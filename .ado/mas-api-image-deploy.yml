@@ -1,0 +1,78 @@
+trigger: none
+
+parameters:
+  - name: imageTag
+    displayName: "Enter Container Image Tag (Refer to the Build pipeline or ACR repository for available tags)"
+    type: string
+
+name: Deploy MAS API Image ${{ parameters.imageTag }}
+
+stages:
+  - stage: Dev_Deployment
+    displayName: "Deployment to Dev"
+    variables:
+      - group: "mas-api-dev-app-variables"
+    jobs:
+      - job: show_config
+        displayName: "Show Deployment Configuration"
+        pool: "$(buildPool)"
+        steps:
+          - script: |
+              echo "=== DEPLOYMENT CONFIGURATION REVIEW ==="
+              echo "Container Image: $(acrLoginServer)/$(acr_repository):${{ parameters.imageTag }}"
+              echo "Target Container App: $(containerAppName)"
+              echo "Resource Group: $(resourceGroup)"
+              echo "CPU: $(containerCpu) cores"
+              echo "Memory: $(containerMemory)"
+              echo "Min Replicas: $(minReplicas)"
+              echo "Max Replicas: $(maxReplicas)"
+              echo "Environment: $(environment)"
+              echo "============================================"
+              echo "Please review the configuration above before approving the deployment."
+            displayName: "Display Deployment Configuration"
+
+      - job: Dev
+        displayName: Deploy To Development
+        pool: "$(buildPool)"
+        steps:
+          - task: AzureCLI@2
+            displayName: Update Container App
+            inputs:
+              azureSubscription: "MSOL-MAS-FX-N-SECRET"
+              scriptType: "bash"
+              scriptLocation: "inlineScript"
+              inlineScript: |
+                set -e
+                set -o pipefail
+
+                echo "Setting Azure subscription to $(subscription)"
+                az account set --subscription '$(subscription)' || {
+                  echo "ERROR: Failed to set Azure subscription to $(subscription)"
+                  exit 1
+                }
+
+                echo "Logging into ACR: $(acrName)"
+                az acr login --name '$(acrName)' --subscription '$(subscription)' || {
+                  echo "ERROR: Failed to login to ACR: $(acrName)"
+                  exit 1
+                }
+
+                echo "Updating container app: $(containerAppName)"
+                echo "Using image: $(acrLoginServer)/$(acr_repository):${{ parameters.imageTag }}"
+
+                az containerapp update \
+                  --name '$(containerAppName)' \
+                  --resource-group '$(resourceGroup)' \
+                  --image '$(acrLoginServer)/$(acr_repository):${{ parameters.imageTag }}' \
+                  --cpu $(containerCpu) \
+                  --memory $(containerMemory) \
+                  --min-replicas $(minReplicas) \
+                  --max-replicas $(maxReplicas) \
+                  --set-env-vars $(environmentVariables) || {
+                  echo "ERROR: Failed to update container app: $(containerAppName)"
+                  echo "Please check the container app configuration and try again."
+                  exit 1
+                }
+
+                echo "✅ Container app deployment completed successfully!"
+                echo "Container app $(containerAppName) has been updated with image: $(acrLoginServer)/$(acr_repository):${{ parameters.imageTag }}"

@@ -1,0 +1,285 @@
+﻿{
+  "resourceGroupName": "SSC-EA-DIAGNOSTICS-2",
+  "resources": [
+    {
+      "resourceId": 5201,
+      "resourceName": "Resource-1",
+      "workUnits": [
+        {
+          "workUnitId": 0,
+          "workUnitName": "WORK UNIT 1",
+          "workUnitComChannels": [
+            {
+              "name": "RS-485",
+              "address": "COM5"
+            },
+            {
+              "name": "BELL-202",
+              "address": "COM6"
+            },
+            {
+              "name": "USB",
+              "address": "COM7"
+            }
+          ]
+        },
+        {
+          "workUnitId": 1,
+          "workUnitName": "WORK UNIT 2",
+          "workUnitComChannels": [
+            {
+              "name": "RS-485",
+              "address": "COM15"
+            },
+            {
+              "name": "BELL-202",
+              "address": "COM16"
+            },
+            {
+              "name": "USB",
+              "address": "COM17"
+            }
+          ]
+        }
+      ],
+      "resourceComChannels": [
+        {
+          "name": "NI-9485",
+          "address": "cDAQ2Mod1"
+        }
+      ]
+    },
+    {
+      "resourceId": 5202,
+      "resourceName": "Resource-2",
+      "workUnits": [
+        {
+          "workUnitId": 0,
+          "workUnitName": "WORK UNIT 1",
+          "workUnitComChannels": [
+            {
+              "name": "RS-485",
+              "address": "COM25"
+            },
+            {
+              "name": "BELL-202",
+              "address": "COM26"
+            },
+            {
+              "name": "USB",
+              "address": "COM27"
+            }
+          ]
+        },
+        {
+          "workUnitId": 1,
+          "workUnitName": "WORK UNIT 2",
+          "workUnitComChannels": [
+            {
+              "name": "RS-485",
+              "address": "COM35"
+            },
+            {
+              "name": "BELL-202",
+              "address": "COM36"
+            },
+            {
+              "name": "USB",
+              "address": "COM37"
+            }
+          ]
+        }
+      ],
+      "resourceComChannels": [
+        {
+          "name": "NI-9485",
+          "address": "cDAQ3Mod1"
+        }
+      ]
+    },
+    {
+      "resourceId": 5203,
+      "resourceName": "The Big One",
+      "workUnits": [
+        {
+          "workUnitId": 0,
+          "workUnitName": "RED",
+          "workUnitComChannels": [
+            {
+              "name": "RS-485",
+              "address": "COM25"
+            }
+          ]
+        },
+        {
+          "workUnitId": 1,
+          "workUnitName": "BLUE",
+          "workUnitComChannels": [
+            {
+              "name": "RS-485",
+              "address": "COM35"
+            }
+          ]
+        },
+        {
+          "workUnitId": 2,
+          "workUnitName": "GREEN",
+          "workUnitComChannels": [
+            {
+              "name": "RS-485",
+              "address": "COM35"
+            }
+          ]
+        },
+        {
+          "workUnitId": 3,
+          "workUnitName": "ORANGE",
+          "workUnitComChannels": [
+            {
+              "name": "RS-485",
+              "address": "COM35"
+            }
+          ]
+        },
+        {
+          "workUnitId": 4,
+          "workUnitName": "YELLOW",
+          "workUnitComChannels": [
+            {
+              "name": "RS-485",
+              "address": "COM35"
+            }
+          ]
+        },
+        {
+          "workUnitId": 5,
+          "workUnitName": "PURPLE",
+          "workUnitComChannels": [
+            {
+              "name": "RS-485",
+              "address": "COM35"
+            }
+          ]
+        },
+        {
+          "workUnitId": 6,
+          "workUnitName": "VIOLET",
+          "workUnitComChannels": [
+            {
+              "name": "RS-485",
+              "address": "COM35"
+            }
+          ]
+        },
+        {
+          "workUnitId": 7,
+          "workUnitName": "PINK",
+          "workUnitComChannels": [
+            {
+              "name": "RS-485",
+              "address": "COM35"
+            }
+          ]
+        }
+      ],
+      "resourceComChannels": [
+        {
+          "name": "NI-9485",
+          "address": "cDAQ3Mod1"
+        }
+      ]
+    }
+  ],
+  "processes": [
+    {
+      "processId": 5001,
+      "processName": "Many Prompts"
+    },
+    {
+      "processId": 5002,
+      "processName": "Few Prompts"
+    },
+    {
+      "processId": 5003,
+      "processName": "Many Prompts"
+    },
+    {
+      "processId": 5004,
+      "processName": "Few Prompts"
+    },
+    {
+      "processId": 5005,
+      "processName": "Many Prompts"
+    },
+    {
+      "processId": 5006,
+      "processName": "Few Prompts"
+    },
+    {
+      "processId": 5007,
+      "processName": "Many Prompts"
+    },
+    {
+      "processId": 5008,
+      "processName": "Few Prompts"
+    },
+    {
+      "processId": 5009,
+      "processName": "Many Prompts"
+    },
+    {
+      "processId": 5010,
+      "processName": "Few Prompts"
+    },
+    {
+      "processId": 5011,
+      "processName": "Many Prompts"
+    },
+    {
+      "processId": 5012,
+      "processName": "Few Prompts"
+    },
+    {
+      "processId": 5013,
+      "processName": "Many Prompts"
+    },
+    {
+      "processId": 5014,
+      "processName": "Few Prompts"
+    },
+    {
+      "processId": 5015,
+      "processName": "Many Prompts"
+    },
+    {
+      "processId": 5016,
+      "processName": "Few Prompts"
+    },
+    {
+      "processId": 5017,
+      "processName": "Many Prompts"
+    },
+    {
+      "processId": 5018,
+      "processName": "Few Prompts"
+    }
+  ],
+  "validEmployees": [
+    {
+      "employeeId": "T1428",
+      "employeeName": "ABHINAY RAI"
+    },
+    {
+      "employeeId": "T1435",
+      "employeeName": "JHALAK SOTI"
+    },
+    {
+      "employeeId": "T1433",
+      "employeeName": "VAN SKIKE, TONY"
+    },
+    {
+      "employeeId": "T1434",
+      "employeeName": "JANE LULL"
+    }
+  ]
+}

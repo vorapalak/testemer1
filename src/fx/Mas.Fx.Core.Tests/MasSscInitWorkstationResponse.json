@@ -1,0 +1,39 @@
+﻿{
+  "resourceGroupName": "Test RG",
+  "resources": [
+    {
+      "resourceId": 1,
+      "resourceName": "Resource 1",
+      "workUnits": [
+        {
+          "workUnitId": 101,
+          "workUnitName": "Work Unit 1",
+          "workunitComChannels": [
+            {
+              "name": "Channel 1",
+              "address": "COM1"
+            }
+          ]
+        }
+      ],
+      "resourceComChannels": [
+        {
+          "name": "Resource 1 Com Channel 1",
+          "address": "COM10"
+        }
+      ]
+    }
+  ],
+  "processes": [
+    {
+      "processId": 1,
+      "processName": "Process 1"
+    }
+  ],
+  "validEmployees": [
+    {
+      "employeeId": "E001",
+      "employeeName": "Employee 1"
+    }
+  ]
+}

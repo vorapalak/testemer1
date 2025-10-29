@@ -1,0 +1,134 @@
+﻿{
+  "workUnitItems": [
+    {
+      "serialNumber": "12284923",
+      "mfgOrder": "42368950",
+      "mfgItem": "1600I27CBMAAZZZCCTG",
+      "mfgItemEto": null,
+      "salesOrder": "5309226",
+      "salesOrderLine": "1.0",
+      "mfgOrderParts": [
+        {
+          "partNumber": "RS-OSS-MMC-NOBUILD",
+          "partDescription": "OSS ITEM FOR NO BUILD IN MMC",
+          "qty": 1,
+          "revision": "AA0"
+        },
+        {
+          "partNumber": "MMI-20013028",
+          "partDescription": "DVD, DOCUMENTATION SET",
+          "qty": 1,
+          "revision": "DP0"
+        },
+        {
+          "partNumber": "MMI-20064755",
+          "partDescription": "1600 LOWER PUCK ASSY",
+          "qty": 1,
+          "revision": "AC0"
+        },
+        {
+          "partNumber": "MMI-20063852",
+          "partDescription": "ASSY, ETHERNET UPPER PUCK 1600",
+          "qty": 1,
+          "revision": "AE0"
+        },
+        {
+          "partNumber": "MMI-20094931",
+          "partDescription": "CABLE, USB 2.0 1 METER WITH USB TYPE C TO USB TYPE A",
+          "qty": 1,
+          "revision": "AB0"
+        },
+        {
+          "partNumber": "MMI-20035973",
+          "partDescription": "O RING 112MM X 2.65MM, BUNA N DURO 70",
+          "qty": 1,
+          "revision": "AD0"
+        },
+        {
+          "partNumber": "MMI-20023592",
+          "partDescription": "TIE, CABLE, 4 IN.",
+          "qty": 1,
+          "revision": "AD0"
+        },
+        {
+          "partNumber": "3100414",
+          "partDescription": "PLUG,PIPE PLASTIC M20 1/2 NPT",
+          "qty": 2,
+          "revision": "AA0"
+        },
+        {
+          "partNumber": "1003594",
+          "partDescription": "LUBRICANT,TEFLON GREASE",
+          "qty": 0.001,
+          "revision": "C"
+        },
+        {
+          "partNumber": "MMI-20091567",
+          "partDescription": "ASSY, CAPACITIVE TOUCH DISPLAY 1600 W/O BLE",
+          "qty": 1,
+          "revision": "AC0"
+        },
+        {
+          "partNumber": "0205880",
+          "partDescription": "O-RING, 017 VITON",
+          "qty": 1,
+          "revision": "AD0"
+        },
+        {
+          "partNumber": "MMI-20066131",
+          "partDescription": "MOUNTING RING, 1600",
+          "qty": 1,
+          "revision": "AC0"
+        },
+        {
+          "partNumber": "MMI-20096399",
+          "partDescription": "POLY COVER, ALUMINUM HOUSING, 1600",
+          "qty": 1,
+          "revision": "AB0"
+        },
+        {
+          "partNumber": "MMI-20084880",
+          "partDescription": "LUBRICANT, NYE RHEOLUBE 719G",
+          "qty": 0.001,
+          "revision": "AA0"
+        },
+        {
+          "partNumber": "MMI-20073511",
+          "partDescription": "ASSY, TRANSMITTER HOUSING, 1/2\" NPT, ALUMINUM, 1600",
+          "qty": 1,
+          "revision": "AB0"
+        },
+        {
+          "partNumber": "MMI-20084667",
+          "partDescription": "LABEL, NAMUR NE 53, 1600",
+          "qty": 1,
+          "revision": "AA0"
+        },
+        {
+          "partNumber": "MMI-20088116",
+          "partDescription": "1600 MMI STANDARD TAG",
+          "qty": 1,
+          "revision": "AD0"
+        },
+        {
+          "partNumber": "0605101",
+          "partDescription": "SCR,PAN HD TAPTITE M3X6",
+          "qty": 6,
+          "revision": "B"
+        },
+        {
+          "partNumber": "MMI-20088125",
+          "partDescription": "1600 CUST TAG",
+          "qty": 1,
+          "revision": "AA0"
+        },
+        {
+          "partNumber": "MMI-20071870",
+          "partDescription": "LABEL, PRINTED QR CODES",
+          "qty": 1,
+          "revision": "AA2"
+        }
+      ]
+    }
+  ]
+}

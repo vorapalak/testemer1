@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "WinUI.Secure.App (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "WinUI.Secure.App (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

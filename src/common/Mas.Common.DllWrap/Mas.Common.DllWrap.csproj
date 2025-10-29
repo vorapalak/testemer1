@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<PackageId>Mas.Common.DllWrap</PackageId>
+		<Version>1.0.0</Version>
+		<Authors>Hitesh Dutt</Authors>
+		<Company>Emerson</Company>
+		<Description>This Package contains common DllWrap Functionality</Description>
+		<PackageTags>Mas.Common.DllWrap;DllWrap;DLLWRAP;</PackageTags>
+		<GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+		<PackageOutputPath>../../../pack</PackageOutputPath>
+	</PropertyGroup>
+
+</Project>

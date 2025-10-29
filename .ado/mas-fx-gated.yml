@@ -1,0 +1,91 @@
+
+trigger: none
+
+
+schedules:
+  - cron: "30 6 * * *"
+    displayName: Daily 12 PM IST Build
+    branches:
+      include:
+        - main
+    always: true
+
+
+pr:
+  branches:
+    include:
+      - main
+      - develop
+
+
+pool:
+  vmImage: 'windows-latest'
+
+variables:
+  solution: '**/src/Mas.Fx.sln'
+  buildPlatform: 'Any CPU'
+  buildConfiguration: 'Release'
+
+steps:
+- task: NuGetToolInstaller@1
+  displayName: 'Install NuGet'
+
+- task: NuGetCommand@2
+  displayName: 'Restore NuGet packages'
+  inputs:
+    command: 'restore'
+    restoreSolution: '$(solution)'
+    feedsToUse: 'select'
+    vstsFeed: 'b2c941c8-ecab-4e57-a0ec-974e66ca87de/ad4e3231-7f3a-4941-a20f-4205c6831e25'
+
+- task: SonarQubePrepare@7
+  displayName: Sonar Prepare
+  inputs:
+    SonarQube: 'MSOL-MAS-FX-MAIN-MS'
+    scannerMode: 'dotnet'
+    projectKey: 'EMRSN-MSOL-MAS-APP_main'
+    projectName: 'EMRSN-MSOL-MAS-APP_main_#ACAI'
+    projectVersion: '''$(Build.BuildNumber)'''
+    extraProperties: | 
+        sonar.exclusions=**/obj/**,**/*.dll,**/*.Tests.csproj,**Test*.cs,**Tests*.cs,**/Tests/**,**/*Test*/**
+        sonar.coverage.exclusions=**/Models/**,**/*.xaml.cs
+
+- task: VSBuild@1
+  displayName: Build $(solution)
+  inputs:
+    solution: '$(solution)'
+    msbuildArgs: '/p:PublishReadyToRun=false'
+    platform: '$(buildPlatform)'
+    configuration: '$(buildConfiguration)'
+    msbuildArchitecture: 'x64'
+    clean: false
+    restoreNugetPackages: false
+
+- task: VSTest@2
+  inputs:
+    testSelector: 'testAssemblies'
+    testAssemblyVer2: |
+      **\fx\**\*Tests.dll
+      !**\obj\**
+    searchFolder: '$(System.DefaultWorkingDirectory)'
+    runOnlyImpactedTests: true
+    codeCoverageEnabled: true
+    platform: '$(BuildPlatform)'
+    configuration: '$(BuildConfiguration)'
+
+
+- task: PublishCodeCoverageResults@2
+  displayName: 'Publish Code Coverage Results'
+  inputs:
+    codeCoverageTool: 'JaCoCo'
+    summaryFileLocation: '$(Agent.TempDirectory)/**/*.coverage'
+    reportDirectory: '$(Agent.TempDirectory)/CodeCoverage'
+  condition: succeededOrFailed()
+
+- task: SonarQubeAnalyze@7
+  displayName: Sonar Analyze Code
+
+- task: SonarQubePublish@7
+  displayName: Publish Sonar Results
+  inputs:
+    pollingTimeoutSec: '300'

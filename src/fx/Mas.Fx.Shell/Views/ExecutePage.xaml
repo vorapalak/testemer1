@@ -1,0 +1,284 @@
+<!-- Mas.Fx.Shell.Views.ExecutePage.xaml -->
+<Page
+    x:Class="Mas.Fx.Shell.Views.ExecutePage"
+    x:Name="PageRoot"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:converters="using:Mas.Fx.Shell.Converters"
+    xmlns:vm="using:Mas.Fx.Shell.ViewModels">
+
+    <Page.DataContext>
+        <vm:ExecuteViewModel />
+    </Page.DataContext>
+
+    <Page.Resources>
+        <converters:BooleanToFontWeightConverter x:Key="BooleanToFontWeightConverter" />
+        <converters:ObjectNotNullToVisibilityConverter x:Key="ObjectNotNullToVisibilityConverter" />
+
+        <!-- common styles/templates for both log lists -->
+        <Style x:Key="LogListViewItemStyle" TargetType="ListViewItem">
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="Background" Value="Black"/>
+            <Setter Property="MinHeight" Value="0"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+
+        <DataTemplate x:Key="LogItemTemplate">
+            <TextBlock Text="{Binding}"
+                       FontFamily="Consolas"
+                       Foreground="White"
+                       TextWrapping="NoWrap"/>
+        </DataTemplate>
+    </Page.Resources>
+
+
+    <!-- rows: 0 tabs | 1 main | 2 prompt | 3 resource logs -->
+    <!-- main layout: left (functions) | right (everything else) -->
+    <Grid x:Name="MainGrid"
+       ColumnDefinitions="240,*"
+       RowDefinitions="Auto,Auto,Auto,*,Auto,Auto">
+        <!-- left: functions -->
+        <ListView x:Name="FunctionsListView"
+          Grid.Row="1" Grid.RowSpan="5" Grid.Column="0"
+          ItemsSource="{Binding Model.Functions}"
+          SelectedItem="{Binding Model.CurrentFunction, Mode=OneWay}"
+          SelectionMode="Single"
+          Margin="8">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Button Click="FunctionButton_Click">
+                        <StackPanel>
+                            <TextBlock Text="{Binding Definition.FunctionName}"/>
+                            <TextBlock Text="{Binding ExecutionStatus}"/>
+                        </StackPanel>
+                    </Button>
+
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <!-- RIGHT PANE: reserve a fixed confirm column across ALL rows -->
+        <Grid Grid.Row="0" Grid.RowSpan="6" Grid.Column="1" Margin="0,0,8,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="120"/>
+                <!-- reserved confirm column -->
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <!-- row 0: WU tabs -->
+                <RowDefinition Height="Auto"/>
+                <!-- row 1: WU logs -->
+                <RowDefinition Height="Auto"/>
+                <!-- row 2: WU prompt -->
+                <RowDefinition Height="*"/>
+                <!-- spacer -->
+                <RowDefinition Height="Auto"/>
+                <!-- row 4: resource logs -->
+                <RowDefinition Height="Auto"/>
+                <!-- row 5: resource prompt -->
+            </Grid.RowDefinitions>
+
+            <!-- row 0: work unit buttons -->
+            <ListBox Grid.Row="0" Grid.Column="0" Margin="0,8,0,0"
+                     ItemsSource="{Binding Model.WorkUnits}"
+                     SelectedItem="{Binding Model.SelectedWorkUnit, Mode=TwoWay}"
+                     BorderThickness="0"
+                     Background="Transparent"
+                     ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                     SelectionMode="Single">
+
+                <!-- style out the ListBox.ItemContainer, since clicking in it (outside of the contained button) does not fire the 
+                button's SelectWorkUnitButton_Click event -->
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="Padding" Value="0"/>
+                        <Setter Property="Margin" Value="0"/>
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                    </Style>
+                </ListBox.ItemContainerStyle>
+
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <ItemsStackPanel Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Button Padding="20,20" x:Name="SelectWorkUnitButton"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Click="SelectWorkUnitButton_Click"
+                                >
+                            <Button.ContentTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding Definition.WorkUnitName}" />
+                                        <TextBlock Text="{Binding ExecutionStatus}" Padding="4,0,0,0" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </Button.ContentTemplate>
+                        </Button>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <!-- row 1: selected work unit logs -->
+            <Border Grid.Row="1" Grid.ColumnSpan="2"
+                    Margin="0,8,0,0"
+                    Height="500"
+                    VerticalAlignment="Top"
+                    Background="Black"
+                    BorderThickness="1"
+                    BorderBrush="Gray">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="120"/>
+                    </Grid.ColumnDefinitions>
+
+                    <ListView Grid.Column="0"
+                              x:Name="SelectedWorkUnitLogs"
+                              SelectionMode="None"
+                              ItemsSource="{Binding Model.SelectedWorkUnit.Logs}"
+                              BorderThickness="0"
+                              Background="Transparent"
+                              ItemContainerStyle="{StaticResource LogListViewItemStyle}"
+                              ItemTemplate="{StaticResource LogItemTemplate}"
+                              ScrollViewer.VerticalScrollMode="Enabled"
+                              ScrollViewer.VerticalScrollBarVisibility="Visible"
+                              ScrollViewer.HorizontalScrollMode="Auto"
+                              ScrollViewer.HorizontalScrollBarVisibility="Auto" />
+                </Grid>
+            </Border>
+
+            <!-- row 2: work unit prompt (text + optional choices + confirm) -->
+            <Border Grid.Row="2" Grid.ColumnSpan="2"
+                    Margin="0,4,0,8"
+                    Background="LightSalmon"
+                    BorderBrush="Gray"
+                    BorderThickness="1">
+                <Grid Padding="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <!-- prompt text -->
+                        <RowDefinition Height="Auto"/>
+                        <!-- choices -->
+                    </Grid.RowDefinitions>
+
+                    <!-- prompt text -->
+                    <TextBlock Grid.Row="0" Grid.Column="0"
+                               Text="{Binding Model.SelectedWorkUnit.PromptMessage.Text, TargetNullValue=''}"
+                               TextWrapping="Wrap"
+                               Foreground="Black"
+                               VerticalAlignment="Center" />
+
+                    <!-- choices (visible only when Choices is present) -->
+                    <RadioButtons Grid.Row="1" Grid.Column="0" x:Name="WorkUnitChoiceRadioButtons"
+              Margin="0,8,0,0"
+              ItemsSource="{Binding Model.SelectedWorkUnit.PromptMessage.Choices}"
+              SelectedItem="{Binding Model.SelectedWorkUnit.PromptMessage.SelectedChoice, Mode=TwoWay}"
+              Visibility="{Binding Model.SelectedWorkUnit.PromptMessage.Choices,
+                                   Converter={StaticResource ObjectNotNullToVisibilityConverter}}" />
+
+                    <!-- confirm -->
+                    <Button Grid.Row="0" Grid.RowSpan="2" Grid.Column="1"
+                            Content="Confirm"
+                            Margin="12,0,0,0"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Right"
+                            Command="{Binding ConfirmSelectedWorkUnitPromptCommand}"
+                            Visibility="{Binding Model.SelectedWorkUnit.PromptMessage,
+                                                 Converter={StaticResource ObjectNotNullToVisibilityConverter}}" />
+                </Grid>
+            </Border>
+
+            <!-- row 4: resource logs -->
+            <!--<Border Grid.Row="4" Grid.ColumnSpan="2"
+                    Margin="0,8,0,0"
+                    Height="200"
+                    VerticalAlignment="Bottom"
+                    Background="Black"
+                    BorderThickness="1"
+                    BorderBrush="Gray">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="120"/>
+                    </Grid.ColumnDefinitions>
+
+                    <ListView Grid.Column="0"
+                              SelectionMode="None"
+                              ItemsSource="{Binding Model.ResourceLogs}"
+                              BorderThickness="0"
+                              Background="Transparent"
+                              ItemContainerStyle="{StaticResource LogListViewItemStyle}"
+                              ItemTemplate="{StaticResource LogItemTemplate}"
+                              ScrollViewer.VerticalScrollMode="Enabled"
+                              ScrollViewer.VerticalScrollBarVisibility="Visible"
+                              ScrollViewer.HorizontalScrollMode="Auto"
+                              ScrollViewer.HorizontalScrollBarVisibility="Auto" />
+                </Grid>
+            </Border>-->
+
+            <!-- row 5: resource prompt (text + optional choices + confirm) -->
+            <Border Grid.Row="5" Grid.ColumnSpan="2"
+                    Margin="0,4,0,8"
+                    VerticalAlignment="Bottom"
+                    Background="LightSalmon"
+                    BorderBrush="Gray"
+                    BorderThickness="1">
+                <Grid Padding="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <!-- prompt text -->
+                        <RowDefinition Height="Auto"/>
+                        <!-- choices -->
+                    </Grid.RowDefinitions>
+
+                    <!-- prompt text -->
+                    <TextBlock Grid.Row="0" Grid.Column="0"
+                               Text="{Binding Model.ResourcePromptMessage.Text, TargetNullValue=''}"
+                               TextWrapping="Wrap"
+                               Foreground="Black"
+                               VerticalAlignment="Center" />
+
+                    <!-- choices -->
+                    <RadioButtons Grid.Row="1" Grid.Column="0" x:Name="ResourceChoiceRadioButtons"
+              Margin="0,8,0,0"
+              ItemsSource="{Binding Model.ResourcePromptMessage.Choices}"
+              SelectedItem="{Binding Model.ResourcePromptMessage.SelectedChoice, Mode=TwoWay}"
+              Visibility="{Binding Model.ResourcePromptMessage.Choices,
+                               Converter={StaticResource ObjectNotNullToVisibilityConverter}}" />
+
+                    <!-- confirm -->
+                    <Button Grid.Row="0" Grid.RowSpan="2" Grid.Column="1"
+                            Content="Confirm"
+                            Margin="12,0,0,0"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Right"
+                            Command="{Binding ConfirmResourcePromptCommand}"
+                            Visibility="{Binding Model.ResourcePromptMessage,
+                                                 Converter={StaticResource ObjectNotNullToVisibilityConverter}}" />
+                </Grid>
+            </Border>
+        </Grid>
+        <!-- END RIGHT PANE -->
+
+
+        <!--<Button Content="TestButton" Click="Button_Click" />-->
+
+    </Grid>
+
+
+</Page>

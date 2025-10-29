@@ -1,0 +1,6 @@
+@Mas.Api.WebApi_HostAddress = http://localhost:5113
+
+GET {{Mas.Api.WebApi_HostAddress}}/test/
+Accept: application/json
+
+###

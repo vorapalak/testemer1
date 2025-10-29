@@ -1,0 +1,10 @@
+﻿{
+  "WorkstationName": "JOESLAPTOP",
+  "ShellVersion": "1.0.0",
+  "PluginName": "Mas.Plugin.SscEaDiagnostics",
+  "PluginVersion": "1.0.0",
+  "SscLocationId": 1,
+  "SscResourceGroupId": 1,
+  "AppInsightsConnectionString": "<appinsights string here!>"
+}
+

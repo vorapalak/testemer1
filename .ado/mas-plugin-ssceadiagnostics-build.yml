@@ -1,0 +1,90 @@
+name: 1.0$(Rev:.r)
+
+trigger: none
+
+pool:
+  name: "Emerson MSOL Azure Windows VM's"
+
+variables:
+  solution: "**/src/Mas.Plugin.SscEaDiagnostics.sln"
+  buildPlatform: "Any CPU"
+  buildConfiguration: "Release"
+  outputLocation: '$(Build.ArtifactStagingDirectory)\CustomOutput\'
+  pluginName: "Mas.Plugin.SscEaDiagnostics"
+  targetLocation: '$(Build.ArtifactStagingDirectory)\targetLocation\'
+  storageAccountName: "sascusmsolmasn001"
+  subscription: "8c9f12e3-bcfc-405a-99f7-d5f31c286229"
+  containerName: "installmedia"
+
+steps:
+  - task: NuGetToolInstaller@1
+    displayName: "Install NuGet"
+
+  - task: NuGetCommand@2
+    displayName: "Restore NuGet packages"
+    inputs:
+      restoreSolution: "$(solution)"
+      feedsToUse: "select"
+      vstsFeed: "b2c941c8-ecab-4e57-a0ec-974e66ca87de/ad4e3231-7f3a-4941-a20f-4205c6831e25"
+
+  - task: VSBuild@1
+    displayName: Build $(solution)
+    inputs:
+      solution: "$(solution)"
+      msbuildArgs: >
+        /p:PublishReadyToRun=false 
+        /p:OutDir=$(outputLocation)
+        /p:AssemblyVersion=$(Build.BuildNumber) 
+        /p:FileVersion=$(Build.BuildNumber) 
+        /p:InformationalVersion=$(Build.BuildNumber)
+      platform: "$(buildPlatform)"
+      configuration: "$(buildConfiguration)"
+      msbuildArchitecture: "x64"
+      clean: false
+      restoreNugetPackages: false
+
+  - task: PowerShell@2
+    displayName: "Copy Plugin Files and Folders Only"
+    inputs:
+      targetType: "inline"
+      script: |
+        function GetAndCopyChildItems{
+          param(
+            [string]$Path,
+            [string]$targetPath,
+            [string]$filter="*"
+          )
+
+          if (-not (Test-Path $targetPath)) {
+            New-Item -ItemType Directory -Path $targetPath | Out-Null
+          }
+
+          $items = Get-ChildItem -Path $Path | where-object { $_.Name -like $filter }
+
+          foreach($item in $items){
+              if($item.PSIsContainer){
+                  $joinPath = Join-Path -Path $targetPath -ChildPath $item.Name
+                  GetAndCopyChildItems -Path $item.FullName -targetPath $joinPath -filter "*"
+              }
+              else{
+                  if( $item.Name -notlike "*.json" ){
+                      Copy-Item -Path $item.FullName -Destination $targetPath -Force
+                  }
+              }
+          }
+        }
+        $sourceFolder = '$(outputLocation)'
+        $targetLocation = '$(targetLocation)'
+
+        GetAndCopyChildItems -path $sourceFolder -targetPath $targetLocation -filter "$(pluginName)*"
+
+  - task: AzureCLI@2
+    displayName: "Upload MSIX Bundle to Azure Storage"
+    inputs:
+      azureSubscription: "MSOL-MAS-FX-N-SECRET"
+      scriptType: "ps"
+      scriptLocation: "inlineScript"
+      inlineScript: |
+        az account set --subscription '$(subscription)'
+        $pluginNameLower = "$(pluginName)".ToLower()
+        az storage blob upload-batch --account-name '$(storageAccountName)' --destination '$(containerName)' --source "$(targetLocation)" --auth-mode login --destination-path "$pluginNameLower/v$(Build.BuildNumber)" --pattern "*" --overwrite
